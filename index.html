@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="NexAD AI 视频创作工作台，支持广告视频多画幅延展、高光混剪与多语言翻译。">
+  <title>NexAD · AI 广告视频工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23c6f77e'/%3E%3Cpath d='M12 4.2c.55 4.4 3.4 7.25 7.8 7.8-4.4.55-7.25 3.4-7.8 7.8-.55-4.4-3.4-7.25-7.8-7.8 4.4-.55 7.25-3.4 7.8-7.8Z' fill='%2307110c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar topbar--nexad">
+    <nav class="nexad-nav" aria-label="Nex 产品导航">
+      <button class="nexad-link" type="button" data-toast="Home · 界面演示入口">Home</button>
+      <button class="nexad-link" type="button" data-toast="NexTap · 界面演示入口">NexTap</button>
+      <button class="nexad-link" type="button" data-toast="NexFrame · 界面演示入口">NexFrame</button>
+      <button class="nexad-link" type="button" data-toast="ShotVault · 界面演示入口">ShotVault</button>
+      <button class="nexad-link" type="button" data-toast="NexBoard · 界面演示入口">NexBoard</button>
+      <button class="nexad-link" type="button" data-toast="NexSheet · 界面演示入口">NexSheet</button>
+      <button class="nexad-link" type="button" data-toast="场鸽AI · 界面演示入口">场鸽AI</button>
+      <a class="nexad-link is-active" href="#extend" data-route="extend" aria-current="page">NexAD</a>
+      <button class="nexad-link" type="button" data-toast="MyNex · 个人工作区入口">MyNex</button>
+    </nav>
+  </header>
+
+
+  <main class="app-main">
+    <div class="page-container">
+      <!-- VIDEO EXTEND -->
+      <!-- HIGHLIGHT MONTAGE -->
+      <!-- MULTILINGUAL TRANSLATION -->
+      <section class="view is-active" id="view-translate" data-view="translate">
+                <div class="studio-grid translate-grid">
+          <div class="control-column">
+            <header class="translate-hero">
+              <div class="translate-hero__copy">
+                                <h1 class="hero-title hero-title--translate">
+                  让每一支广告，都能<span class="hero-highlight">跨越语言</span>
+                </h1>
+                <p class="hero-subtitle">保留原片的情绪与节奏，一键生成多语字幕。<span>48 种语言，同一种品牌表达。</span></p>
+              </div>
+
+              <div class="translate-flow" aria-label="翻译流程">
+                <div class="flow-step is-done">
+                  <span class="flow-step__number">01</span>
+                  <span class="flow-step__copy"><strong>画面延展</strong><small>5 种画幅</small></span>
+                  <span class="flow-step__check"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="m2 5.1 1.9 1.9 4.1-4.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+                <span class="flow-connector" aria-hidden="true"></span>
+                <div class="flow-step is-active">
+                  <span class="flow-step__number">02</span>
+                  <span class="flow-step__copy"><strong>多语适配</strong><small>字幕 · 样式</small></span>
+                  <span class="flow-step__pulse"></span>
+                </div>
+                <span class="flow-connector" aria-hidden="true"></span>
+                <div class="flow-step">
+                  <span class="flow-step__number">03</span>
+                  <span class="flow-step__copy"><strong>多版本导出</strong><small>成片 + SRT</small></span>
+                </div>
+              </div>
+            </header>
+            <section class="panel translate-source-panel" aria-labelledby="translateSourceTitle">
+              <div class="panel-heading">
+                <div class="panel-heading__main">
+                  <span class="step-badge">01</span>
+                  <div>
+                    <h2 id="translateSourceTitle">源视频与语言</h2>
+                    <p>上传一条视频（或复用已生成的 16:9 成片），自动识别中文并生成多语字幕版。</p>
+                  </div>
+                </div>
+                <button class="soft-button" type="button" id="uploadButton">
+                  <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2.2v9.6M2.2 7h9.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+                  上传视频
+                </button>
+              </div>
+
+              <div class="translate-source">
+                <div class="translate-thumb">
+                  <img src="assets/2.jpg" alt="" id="translateThumbImg">
+                  <span class="translate-thumb__empty" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5V4m0 0 3.4 3.4M12 4 8.6 7.4M4.5 15v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <small>拖入视频<br>或点「上传视频」</small>
+                  </span>
+                  <span></span>
+                  <button type="button" class="translate-thumb__play" aria-label="播放源视频" data-toast="源视频预览：NOVA 落地后 TVC · 30 秒 4K 母版">
+                    <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4.4 2.9v8.2L11.1 7 4.4 2.9Z" fill="currentColor"/></svg>
+                  </button>
+                  <em id="translateDuration">--:--</em>
+                </div>
+                <div class="translate-source__info">
+                  <div class="source-file-line">
+                    <strong id="translateFileName">还没有选择素材</strong>
+                    <span class="master-chip" id="translateMasterChip" hidden>—</span>
+                  </div>
+                  <p id="translateFileMeta">点右上「上传视频」，或把文件直接拖进来</p>
+                  <div class="script-row">
+                    <span class="field-label">参考原文</span>
+                    <textarea id="scriptHint" class="script-input" rows="2"
+                      placeholder="可选：粘贴原片文案/台词，识别会按你的原文校正，准确率高很多"></textarea>
+                  </div>
+                  <div class="script-row">
+                    <span class="field-label">术语表</span>
+                    <textarea id="glossaryHint" class="script-input" rows="2"
+                      placeholder="可选：品牌名/固定译法，一行一条，例如 景田=Ganten"></textarea>
+                  </div>
+                  <p class="glossary-status" id="glossaryStatus"></p>
+                  <div class="source-language-row">
+                    <span class="field-label">源语言</span>
+                    <button class="select-button" type="button" data-toast="源语言识别为中文（简体），可手动切换">
+                      <span class="lang-mini">中</span>
+                      中文（简体）
+                      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m3 4.7 3 3 3-3" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <span class="detected-chip"><span></span>AI 自动识别 · 99.2%</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel language-panel" aria-labelledby="languageTitle">
+              <div class="panel-heading">
+                <div class="panel-heading__main">
+                  <span class="step-badge">02</span>
+                  <div>
+                    <h2 id="languageTitle">目标语言</h2>
+                    <p>选择需要同时生成的语言版本。</p>
+                  </div>
+                </div>
+                <div class="panel-heading__actions">
+                  <span class="selected-summary"><span class="tiny-check" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none"><path d="m2 5.1 1.9 1.9 4.1-4.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>已选 <strong id="targetLanguageCount">3</strong> 种</span>
+                  <button class="text-button text-button--muted" type="button" id="languageMoreButton" aria-expanded="false">
+                    全部 48 种
+                  </button>
+                </div>
+              </div>
+
+              <div class="language-grid" role="group" aria-label="目标语言"></div>
+            </section>
+
+            <section class="panel style-panel" aria-labelledby="styleTitle">
+              <div class="panel-heading">
+                <div class="panel-heading__main">
+                  <span class="step-badge">03</span>
+                  <div>
+                    <h2 id="styleTitle">字幕样式</h2>
+                    <p>字号、颜色、描边和位置，保存后烧进成片。</p>
+                  </div>
+                </div>
+                <span class="selected-summary"><span class="status-dot"></span>SUBTITLE ONLY</span>
+              </div>
+
+              <div class="style-presets" id="stylePresets" role="group" aria-label="字幕样式预设">
+                <span>预设</span>
+                <button class="style-chip is-on" type="button" data-preset="default">默认</button>
+                <button class="style-chip" type="button" data-preset="brand">品牌绿</button>
+                <button class="style-chip" type="button" data-preset="boxed">白底黑边</button>
+                <button class="style-chip" type="button" data-preset="impact">大字冲击</button>
+              </div>
+
+              <div class="style-layout">
+                <div class="style-stage">
+                  <span class="style-stage__text" id="stylePreviewText">字幕样式预览</span>
+                </div>
+
+                <div class="style-controls">
+                  <label class="style-slider">
+                    <span>字号 <output id="styleSizeValue">54</output></span>
+                    <input type="range" id="styleSize" min="24" max="120" step="2" value="54">
+                  </label>
+                  <label class="style-slider">
+                    <span>描边 <output id="styleOutlineValue">3</output></span>
+                    <input type="range" id="styleOutline" min="0" max="8" step="1" value="3">
+                  </label>
+                  <div class="style-swatches">
+                    <label class="style-swatch"><span>字色</span><input type="color" id="styleColor" value="#ffffff"></label>
+                    <label class="style-swatch"><span>描边色</span><input type="color" id="styleOutlineColor" value="#101010"></label>
+                    <button class="style-chip" type="button" id="styleBold" aria-pressed="false"><strong>B</strong>加粗</button>
+                    <button class="style-chip" type="button" id="styleBox" aria-pressed="false">背景条</button>
+                    <label class="style-swatch" id="styleBoxColorWrap" hidden><span>背景色</span><input type="color" id="styleBoxColor" value="#000000"></label>
+                  </div>
+                  <div class="style-positions">
+                    <span>位置</span>
+                    <div class="segmented-control" role="group" aria-label="字幕位置">
+                      <button class="is-active" type="button" data-position="bottom">底部</button>
+                      <button type="button" data-position="middle">居中</button>
+                      <button type="button" data-position="top">顶部</button>
+                    </div>
+                  </div>
+                  <div class="style-positions">
+                    <span>字幕</span>
+                    <div class="segmented-control" role="group" aria-label="字幕内容">
+                      <button class="is-active" type="button" data-bilingual="auto">自动</button>
+                      <button type="button" data-bilingual="on">原文+译文</button>
+                      <button type="button" data-bilingual="off">仅译文</button>
+                    </div>
+                  </div>
+                  <p class="style-detect" id="styleDetect">检测结果：尚未检测</p>
+                </div>
+              </div>
+
+              <div class="style-foot">
+                <span class="tone-hint" id="styleHint">改完点右侧按钮，全部已完成语言会按新样式重烧</span>
+                <label class="style-scope"><span>应用范围</span><select id="styleScope"><option value="">全部语言</option></select></label>
+                <button class="text-button text-button--muted" type="button" id="styleReset">恢复默认</button>
+                <button class="style-apply" type="button" id="styleApply">应用字幕样式</button>
+              </div>
+            </section>
+
+            <footer class="generate-dock translate-dock">
+              <div class="generate-dock__summary">
+                <span class="dock-kicker">READY TO LOCALIZE</span>
+                <strong><span id="dockLanguageCount">3</span> 种语言版本 <i></i> 仅字幕</strong>
+                <span class="dock-progress" id="i18nProgress" hidden><i id="i18nProgressBar"></i></span>
+              </div>
+              <div class="generate-dock__action">
+                <button class="generate-button" type="button" id="translateGenerateButton">
+                  <span class="generate-button__spark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1.6c.3 3.05 2.1 4.85 5.15 5.15C10.1 7.05 8.3 8.85 8 11.9c-.3-3.05-2.1-4.85-5.15-5.15C5.9 6.45 7.7 4.65 8 1.6Z" fill="currentColor"/></svg></span>
+                  <span id="translateGenerateLabel">生成 3 种语言版本</span>
+                  <svg class="generate-button__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9.5m0 0L8.7 4.2M12.5 8l-3.8 3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </footer>
+
+            <div class="workspace-footnote">
+              <span>AI 翻译仅供参考，发布前请人工复核</span>
+            </div>
+          </div>
+
+          <aside class="preview-column translate-preview-column" aria-label="多语翻译预览">
+            <section class="preview-card translate-preview-card">
+              <header class="preview-head">
+                <div class="preview-title">
+                  <span class="live-indicator"><span></span></span>
+                  <div>
+                    <strong>翻译预览</strong>
+                    <small>LOCALE PREVIEW · 4K</small>
+                  </div>
+                </div>
+                <div class="preview-head__actions">
+                  <span class="language-pill" id="previewLanguagePill"><i>EN</i> 英语</span>
+                  <span class="preview-count-chip"><span class="status-dot"></span><strong id="previewLanguageCount">3</strong> / 8 语言</span>
+                  <button class="glass-button" type="button" id="translateFullscreenButton" aria-label="全屏预览翻译效果">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 2.6H2.6V6M10 2.6h3.4V6M6 13.4H2.6V10M10 13.4h3.4V10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </header>
+
+              <div class="format-empty" id="translateEmpty" hidden>
+                <span class="format-empty__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="2.8" y="5" width="12.2" height="9.4" rx="1.8" stroke="currentColor" stroke-width="1.2"/><rect x="16.2" y="7.7" width="5" height="8.8" rx="1.3" stroke="currentColor" stroke-width="1.1" opacity=".55"/><path d="m10.5 8.5 2.2 1.5-2.2 1.5v-3Z" fill="currentColor"/></svg>
+                </span>
+                <strong>还没有上传素材</strong>
+                <p>先在「视频延展」上传并选中一条素材，这里才会出现各语言的翻译版本。</p>
+              </div>
+
+              <div class="format-gallery language-gallery" id="languageGallery" data-count="3" aria-live="polite"></div>
+
+              <div class="subtitle-panel">
+                <div class="subtitle-panel__head">
+                  <div class="subtitle-panel__title">
+                    <span class="subtitle-icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.8" stroke="currentColor" stroke-width="1.1"/><path d="M4.1 8h2.8m-2.8 2.3h4.7M9.9 8h2" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/></svg>
+                    </span>
+                    <div><strong>字幕轨</strong><small><span id="timelineLabel">英语 · EN-US</span></small></div>
+                  </div>
+                  <div class="subtitle-panel__actions">
+                    
+                    <button class="text-button text-button--muted" type="button" id="timelineEditButton">
+                      编辑时间轴
+                    </button>
+                  </div>
+                </div>
+
+                <div class="subtitle-lines">
+                  <div class="subtitle-line">
+                    <span class="line-time">00:08.12</span>
+                    <span class="line-speaker">ZH</span>
+                    <p>落地后，全城都在等我做东。</p>
+                    <span class="line-status">SOURCE</span>
+                  </div>
+                  <div class="subtitle-line is-target">
+                    <span class="line-time">00:08.12</span>
+                    <span class="line-speaker">EN</span>
+                    <p id="subtitleLineTarget">After landing, the whole city is waiting for me to host.</p>
+                    <span class="line-status">AI</span>
+                  </div>
+                </div>
+
+                <div class="voice-track">
+                  <span class="voice-avatar">A</span>
+                  <div class="voice-meta"><strong>Ava</strong><small id="voiceMeta">English (US) · 母语级自然女声</small></div>
+                  <span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="voice-sync"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.3 6.1 2.2 2.2 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>口型同步</span>
+                </div>
+              </div>
+
+              <div class="preview-actions translate-actions">
+                <button class="download-button" type="button" id="translateDownloadButton">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.3v8m0 0 3.1-3.1M8 10.3 4.9 7.2M3 13.4h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span id="translateDownloadLabel">下载当前版本</span>
+                  <span>4K</span>
+                </button>
+                <button class="icon-button" type="button" id="exportSrtButton" aria-label="导出当前语言字幕" title="导出 SRT">
+                  <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.2 4.5h11.6v9.2H3.2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M5.3 7.6h2.1m-2.1 2.4h4.1M9.1 7.6h3.4" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/></svg>
+                </button>
+                <button class="icon-button" type="button" aria-label="分享翻译版本" data-toast="翻译预览链接已复制，演示界面未实际生成分享链接">
+                  <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="13.2" cy="4.2" r="2.1" stroke="currentColor" stroke-width="1.2"/><circle cx="4.8" cy="9" r="2.1" stroke="currentColor" stroke-width="1.2"/><circle cx="13.2" cy="13.8" r="2.1" stroke="currentColor" stroke-width="1.2"/><path d="m6.7 7.9 4.6-2.4M6.7 10.1l4.6 2.4" stroke="currentColor" stroke-width="1.2"/></svg>
+                </button>
+              </div>
+
+              <div class="render-status">
+                <span><span class="render-dot"></span><span id="translationStatusText">等待素材</span></span>
+                <span class="render-line"><i></i></span>
+                <span id="translateStatusTail">SUBTITLE ONLY</span>
+              </div>
+            </section>
+            <p class="preview-footnote">AI 翻译字幕 · 发布前建议进行母语复核</p>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="tle" id="timelineEditor" hidden>
+    <div class="tle__backdrop" data-tle-close></div>
+    <div class="tle__panel" role="dialog" aria-modal="true" aria-labelledby="tleTitle">
+      <header class="tle__head">
+        <div class="tle__heading">
+          <strong id="tleTitle">编辑字幕时间轴</strong>
+          <small id="tleMeta">—</small>
+        </div>
+        <div class="tle__head-actions">
+          <span class="tle__badge" id="tleCount">0 条</span>
+          <button class="tle__close" type="button" data-tle-close aria-label="关闭">
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m3 3 6 6m0-6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="tle__body">
+        <div class="tle__stage">
+          <video class="tle__video" id="tleVideo" playsinline controls preload="metadata"></video>
+          <div class="tle__preview-caption" id="tlePreviewCaption" hidden></div>
+        </div>
+
+        <div class="tle__rulerwrap">
+          <div class="tle__ruler" id="tleRuler"></div>
+          <span class="tle__playtime" id="tlePlaytime">00:00.00</span>
+        </div>
+        <div class="tle__track" id="tleTrack">
+          <div class="tle__playhead" id="tlePlayhead" title="拖动播放头定位">
+            <span class="tle__playhead-grip" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p class="tle__hint">拖动方块整体平移，拖左右边缘改起止，点刻度或拖播放头跳转。开始/结束可精确到 0.01 秒，时长也可直接改（改时长 = 固定起点、只动结束）。方向键 0.01 秒，Shift+方向键 0.1 秒。</p>
+
+        <div class="tle__inspector" id="tleInspector" hidden>
+          <div class="tle__field">
+            <label for="tleStart">开始</label>
+            <input id="tleStart" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="tle__field">
+            <label for="tleEnd">结束</label>
+            <input id="tleEnd" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="tle__field">
+            <label for="tleLength">时长（秒）</label>
+            <input id="tleLength" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="tle__nudge" role="group" aria-label="微调">
+            <button type="button" data-nudge="-1">−1s</button>
+            <button type="button" data-nudge="-0.1">−0.1</button>
+            <button type="button" data-nudge="-0.01">−0.01</button>
+            <button type="button" data-nudge="0.01">+0.01</button>
+            <button type="button" data-nudge="0.1">+0.1</button>
+            <button type="button" data-nudge="1">+1s</button>
+          </div>
+          <button class="tle__delete" type="button" id="tleDelete">删除这条</button>
+        </div>
+
+        <div class="tle__popover" id="tlePopover" hidden>
+          <header class="tle__popover-head">
+            <span id="tlePopoverTitle">第 1 条</span>
+            <button class="tle__popover-close" type="button" id="tlePopoverClose" aria-label="收起">✕</button>
+          </header>
+          <label class="tle__text">
+            <span>译文 · 只改当前语言，烧进成片的就是这段</span>
+            <textarea id="tleTgtText" rows="2" spellcheck="false" placeholder="这一条的译文"></textarea>
+          </label>
+          <label class="tle__text">
+            <span>原文 · 改它影响所有语言</span>
+            <textarea id="tleSrcText" rows="2" spellcheck="false" placeholder="这一条的原文"></textarea>
+          </label>
+        </div>
+
+        <p class="tle__empty" id="tleEmpty" hidden>这条素材还没有字幕轨，先生成一次译本再来编辑时间轴。</p>
+      </div>
+
+      <footer class="tle__foot">
+        <span class="tle__shift">
+          <span>整体偏移</span>
+          <button type="button" data-shift="-1">−1s</button>
+          <button type="button" data-shift="-0.1">−0.1</button>
+          <output id="tleShiftValue">0.00s</output>
+          <button type="button" data-shift="0.1">+0.1</button>
+          <button type="button" data-shift="1">+1s</button>
+          <button class="tle__align" type="button" id="tleAlignSource" title="按原片自带字幕的切换时刻自动对齐">自动对齐原片</button>
+        </span>
+        <span class="tle__status" id="tleStatus"></span>
+        <div class="tle__foot-actions">
+          <button class="tle__ghost" type="button" id="tleReset">重置</button>
+          <button class="tle__ghost" type="button" id="tleCancel">取消</button>
+          <button class="tle__apply" type="button" id="tleApply">保存并应用</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <template id="languagePreviewTemplate">
+    <article class="format-preview language-preview" data-lang="en" tabindex="0" role="button" aria-label="英语翻译预览">
+      <header class="format-preview__head">
+        <span class="format-preview__ratio"><strong class="language-code">EN</strong><em class="language-name">英语 · EN-US</em></span>
+        <span class="format-preview__res">16:9 · 3840 × 2160</span>
+        <span class="format-preview__badge">4K</span>
+      </header>
+      <div class="format-preview__stage">
+        <div class="video-frame is-playing format-frame language-frame" data-ratio="16:9">
+          <div class="frame-media">
+            <img src="assets/2.jpg" alt="《落地后》多语翻译预览：落地奔跑">
+            <span class="frame-grade"></span>
+            <span class="frame-vignette"></span>
+            <span class="frame-grain"></span>
+          </div>
+          <div class="subtitle-burn">
+            <span class="subtitle-code"></span>
+            <span class="subtitle-text"></span>
+          </div>
+          <div class="frame-ai-badge"><span></span>LIP-SYNC</div>
+          <div class="format-frame__player">
+            <span class="format-frame__play" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none"><path d="M3.1 1.9v6.2L8.5 5 3.1 1.9Z" fill="currentColor"/></svg></span>
+            <span class="format-frame__time">00:08<em> / 00:30</em></span>
+            <span class="format-frame__track"><i></i></span>
+            <span class="format-frame__hd">VO</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+
+  <input id="videoFileInput" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/*" multiple hidden>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__icon">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.3 8.2 3 3 6.4-6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span id="toastMessage"></span>
+    <button class="toast__close" type="button" id="toastClose" aria-label="关闭提示">
+      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m3 3 6 6m0-6-6 6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <span class="drop-overlay__box"><strong>松手即可上传视频</strong><em>MP4 / MOV · 最大 4 GB</em></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

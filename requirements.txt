@@ -1,0 +1,15 @@
+# 运行依赖（接收方由 setup.bat 自动安装，也可手动 pip install -r requirements.txt）
+#
+# torch 请单独从 CPU 索引安装，PyPI 默认会去解析 CUDA 轮子（几个 GB）：
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch
+#
+# stable-ts 只用它的强制对齐功能，用 --no-deps 装，避免拖入 openai-whisper：
+#   pip install --no-deps stable-ts
+
+imageio-ffmpeg==0.8.2
+faster-whisper==1.2.1
+transformers==5.24.1
+sentencepiece==0.2.3
+zhconv==1.4.3
+huggingface_hub==2.5.0
+numpy==2.5.5

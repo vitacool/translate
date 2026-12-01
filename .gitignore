@@ -1,0 +1,28 @@
+# 模型权重：2.9 GB，接收方跑 setup.bat / fetch_models.py 自己下载
+server/models/
+
+# 虚拟环境：pyvenv.cfg 里写死了本机的绝对路径，换台机器就用不了，必须重建
+server/.venv/
+
+# 用户上传的素材与生成的成片（属于使用者自己的内容）
+server/data/
+
+# HuggingFace 下载缓存
+server/.hf/
+
+# 运行日志
+server/_server.log
+*.log
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 本地验证脚本、临时文件
+.verify/
+.memsearch/
+
+# 系统杂物
+Thumbs.db
+desktop.ini
+.DS_Store
