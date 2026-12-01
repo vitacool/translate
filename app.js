@@ -8,6 +8,16 @@
     || window.__NEXAD_EMBED__ === true;
   if (EMBED) document.body.classList.add("embed-mode");
 
+  // Screenshot / documentation mode: drop the product nav bar but keep the heading.
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("nobar") === "1") {
+    document.body.classList.add("nobar-mode");
+  }
+  // Freeze the entrance animations so a headless capture always shows the final state.
+  if (params.get("still") === "1") {
+    document.body.classList.add("no-anim");
+  }
+
   // When the server runs with --token, every /api call needs the header. The host can
   // inject window.__NEXAD_TOKEN__, or the page can be opened with ?token=...
   const ACCESS_TOKEN = window.__NEXAD_TOKEN__

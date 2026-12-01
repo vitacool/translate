@@ -9734,3 +9734,22 @@ body.embed-mode .page-container {
 body.embed-mode .studio-grid {
   margin-top: 0;
 }
+
+/* --- 截图模式：隐藏产品导航栏，保留标题 --- */
+body.nobar-mode .topbar {
+  display: none;
+}
+body.nobar-mode .app-main {
+  padding-top: 20px;
+}
+
+/* --- 静态截图：关掉所有入场动画与过渡 --- */
+body.no-anim *,
+body.no-anim *::before,
+body.no-anim *::after {
+  animation: none !important;
+  transition: none !important;
+}
+body.no-anim [style*="opacity"] {
+  opacity: 1 !important;
+}
